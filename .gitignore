@@ -1,0 +1,22 @@
+# ключи и сессии — никогда в git
+.env
+.env.*
+!.env.example
+*.session
+*.session-journal
+*.pem
+*.p12
+*cookies*.txt
+# личное
+config.yaml
+config.json
+.stop-words.local
+stop-words.txt
+# данные и окружения
+data/
+logs/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store

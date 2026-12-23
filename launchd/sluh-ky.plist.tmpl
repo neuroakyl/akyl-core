@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Слух кыргызский + русский (GigaAM Multilingual) на 127.0.0.1:8793. Ставится командой akyl sluh install с флагом ky. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>{{LABEL}}</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>{{SLUH_PYTHON}}</string>
+    <string>{{AKYL}}/akyl/sluh/server_ky.py</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>AKYL_HOME</key><string>{{AKYL_HOME}}</string>
+    <key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+  </dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>30</integer>
+  <key>StandardOutPath</key><string>{{LOGS}}/sluh-ky.log</string>
+  <key>StandardErrorPath</key><string>{{LOGS}}/sluh-ky.log</string>
+</dict>
+</plist>

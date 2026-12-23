@@ -1,0 +1,13 @@
+#!/bin/bash
+# akyl: не даёт закоммитить ключи, токены, сессии, номера телефонов, chat_id, личные пути, e-mail
+# и слова из твоего стоп-списка (~/.akyl/stop-words.txt, secrets.stop_words, .stop-words.local в репозитории).
+# Поставить в любой свой репозиторий: akyl secrets install-hook <папка>. В akyl-core: git config core.hooksPath hooks
+ROOT="$(git rev-parse --show-toplevel)" || exit 1
+PY="$(command -v python3 || echo /usr/bin/python3)"
+for c in "${AKYL_SECRETS_CHECK:-}" "$ROOT/akyl/secrets_check.py" "${AKYL_HOME:-$HOME/.akyl}/core/akyl/secrets_check.py"; do
+  if [ -n "$c" ] && [ -f "$c" ]; then
+    cd "$ROOT" && exec "$PY" -I "$c" staged
+  fi
+done
+echo "akyl pre-commit: не нашёл secrets_check.py — поставь akyl-core (install.sh) или убери хук. Коммит остановлен." >&2
+exit 1

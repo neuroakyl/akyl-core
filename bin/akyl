@@ -1,0 +1,35 @@
+#!/bin/bash
+# akyl — одна команда для всех частей ядра. Пример: akyl notify "готово" --tag ролик
+CORE="$(cd "$(dirname "$0")/.." && pwd)"
+export AKYL_HOME="${AKYL_HOME:-$HOME/.akyl}"
+PY="$AKYL_HOME/venv/bin/python3"
+[ -x "$PY" ] || PY="$(command -v python3 || echo /usr/bin/python3)"
+cmd="${1:-help}"; shift 2>/dev/null
+case "$cmd" in
+  notify)          exec "$PY" -I "$CORE/akyl/notify.py" "$@" ;;
+  napomni|remind)  exec "$PY" -I "$CORE/akyl/napomni.py" "$@" ;;
+  uborka|clean)    exec "$PY" -I "$CORE/akyl/uborka.py" "$@" ;;
+  secrets)         exec "$PY" -I "$CORE/akyl/secrets_check.py" "$@" ;;
+  tg-send)         exec "$PY" -I "$CORE/akyl/tg_send.py" "$@" ;;
+  launchd)         exec "$PY" -I "$CORE/akyl/launchd.py" "$@" ;;
+  quiet)           exec "$PY" -I "$CORE/akyl/quiet.py" "$@" ;;
+  namaz)           exec "$PY" -I "$CORE/akyl/namaz.py" "$@" ;;
+  sluh)            exec "$PY" -I "$CORE/akyl/sluh/main.py" "$@" ;;
+  doctor)          exec "$PY" -I "$CORE/akyl/doctor.py" "$@" ;;
+  config)          exec "$PY" -I "$CORE/akyl/config.py" "$@" ;;
+  *) cat <<'TXT'
+akyl — ядро личной автоматизации (NeuroAkyl)
+  akyl notify "текст" [--tag задача] [--file путь] [--dry-run]   уведомление: звук на Mac + Telegram
+  akyl napomni add "завтра 10:00" "текст" | list | remove N | done напоминания
+  akyl uborka folder <папка> [--yes]                             безопасная уборка тяжёлого
+  akyl secrets scan . | history | install-hook                   проверка на ключи и личное
+  akyl tg-send send me файл.mp4 --video                          файлы до 2 ГБ с твоего Telegram-аккаунта
+  akyl launchd list | install napomni                            автозапуск на Mac
+  akyl quiet status | on 2 | off                                 тишина
+  akyl namaz                                                     времена намаза (плагин)
+  akyl sluh install [--ky] | server | text файл                  локальное распознавание речи
+  akyl doctor                                                    проверка установки
+  akyl config                                                    показать настройки
+TXT
+  ;;
+esac
