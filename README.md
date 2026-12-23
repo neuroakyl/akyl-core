@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.svg" alt="NeuroAkyl" width="440"></p>
+
 # NeuroAkyl · akyl-core — ядро личной автоматизации на Claude Code
 
 Маленькое ядро, на котором держится вся система: Claude Code делает работу на твоём Mac, а ядро сообщает тебе
